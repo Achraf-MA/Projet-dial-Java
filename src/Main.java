@@ -1,18 +1,16 @@
+import banque.frais.CalculFraisOperation;
+import banque.frais.impl.FraisRetrait;
+import banque.frais.impl.FraisVirement;
 import banque.model.CompteBancaire;
 import banque.model.ComptePremium;
 import banque.model.CompteStandard;
 
 public class Main {
     public static void main(String[] args) {
-        CompteBancaire c1 = new CompteStandard("STD001", "Aya");
-        CompteBancaire c2 = new ComptePremium("PRE001", "Sara", 5000);
+        CalculFraisOperation f1 = new FraisVirement();
+        CalculFraisOperation f2 = new FraisRetrait();
 
-        c1.afficherInfos();
-        System.out.println("---");
-        c2.afficherInfos();
-
-        System.out.println("---");
-        System.out.println("Frais c1 : " + c1.calculerFraisMensuels());
-        System.out.println("Frais c2 : " + c2.calculerFraisMensuels());
+        System.out.println("Frais virement : " + f1.calculer(1000));
+        System.out.println("Frais retrait : " + f2.calculer(1000));
     }
 }
