@@ -7,10 +7,12 @@ import banque.model.CompteStandard;
 
 public class Main {
     public static void main(String[] args) {
-        CalculFraisOperation f1 = new FraisVirement();
-        CalculFraisOperation f2 = new FraisRetrait();
 
-        System.out.println("Frais virement : " + f1.calculer(1000));
-        System.out.println("Frais retrait : " + f2.calculer(1000));
+        CalculFraisOperation fraisPromotion = new CalculFraisOperation() {
+            @Override
+            public double calculer(double montant) {
+                return 0;
+            }
+        };
     }
 }
