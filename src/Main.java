@@ -14,5 +14,7 @@ public class Main {
                 return 0;
             }
         };
+
+        System.out.println("Frais promotion : " + fraisPromotion.calculer(1000));
     }
 }
