@@ -8,7 +8,7 @@ import banque.model.CompteStandard;
 
 public class Main {
     public static void main(String[] args) {
-        CompteBancaire c3 = new CompteJeune("J001", "Zineb");
-        System.out.println("Frais c3 : " + c3.calculerFraisMensuels());
+        CalculFraisOperation fraisWeekend = montant -> montant * 0.005;
+        System.out.println("Frais weekend : " + fraisWeekend.calculer(1000));
     }
 }
