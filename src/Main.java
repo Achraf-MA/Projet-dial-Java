@@ -23,9 +23,11 @@ public class Main {
         CompteService classique = new CompteServiceClassique();
         CompteService stream = new CompteServiceStream();
 
-        System.out.println("Classique :");
-        classique.afficherComptesEligibles(comptes);
-        System.out.println("Stream :");
-        stream.afficherComptesEligibles(comptes);
+        List<CompteBancaire> eligiblesClassique = classique.getComptesEligibles(comptes);
+        List<CompteBancaire> eligiblesStream = stream.getComptesEligibles(comptes);
+
+        System.out.println("Source : " + comptes.size());
+        System.out.println("Classique : " + eligiblesClassique.size());
+        System.out.println("Stream : " + eligiblesStream.size());
     }
 }

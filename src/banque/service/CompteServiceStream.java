@@ -3,6 +3,7 @@ package banque.service;
 import banque.model.CompteBancaire;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CompteServiceStream implements CompteService {
 
@@ -18,5 +19,12 @@ public class CompteServiceStream implements CompteService {
         comptes.stream()
                 .filter(c -> c.getSolde() >= 3000)
                 .forEach(c -> System.out.println(c.getNumero() + " - " + c.getTitulaire()));
+    }
+
+    @Override
+    public List<CompteBancaire> getComptesEligibles(List<CompteBancaire> comptes) {
+        return comptes.stream()
+                .filter(c -> c.getSolde() >= 3000)
+                .collect(Collectors.toList());
     }
 }

@@ -2,6 +2,7 @@ package banque.service;
 
 import banque.model.CompteBancaire;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CompteServiceClassique implements CompteService {
@@ -24,5 +25,16 @@ public class CompteServiceClassique implements CompteService {
                 System.out.println(c.getNumero() + " - " + c.getTitulaire());
             }
         }
+    }
+
+    @Override
+    public List<CompteBancaire> getComptesEligibles(List<CompteBancaire> comptes) {
+        List<CompteBancaire> resultat = new ArrayList<>();
+        for (CompteBancaire c : comptes) {
+            if (c.getSolde() >= 3000) {
+                resultat.add(c);
+            }
+        }
+        return resultat;
     }
 }
