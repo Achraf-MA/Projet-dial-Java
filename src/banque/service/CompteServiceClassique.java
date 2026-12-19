@@ -16,4 +16,13 @@ public class CompteServiceClassique implements CompteService {
         }
         return compteur;
     }
+
+    @Override
+    public void afficherComptesEligibles(List<CompteBancaire> comptes) {
+        for (CompteBancaire c : comptes) {
+            if (c.getSolde() >= 3000) {
+                System.out.println(c.getNumero() + " - " + c.getTitulaire());
+            }
+        }
+    }
 }

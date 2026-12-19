@@ -23,7 +23,9 @@ public class Main {
         CompteService classique = new CompteServiceClassique();
         CompteService stream = new CompteServiceStream();
 
-        System.out.println("Classique : " + classique.compterComptesEligibles(comptes));
-        System.out.println("Stream : " + stream.compterComptesEligibles(comptes));
+        System.out.println("Classique :");
+        classique.afficherComptesEligibles(comptes);
+        System.out.println("Stream :");
+        stream.afficherComptesEligibles(comptes);
     }
 }

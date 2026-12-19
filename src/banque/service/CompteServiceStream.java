@@ -12,4 +12,11 @@ public class CompteServiceStream implements CompteService {
                 .filter(c -> c.getSolde() >= 3000)
                 .count();
     }
+
+    @Override
+    public void afficherComptesEligibles(List<CompteBancaire> comptes) {
+        comptes.stream()
+                .filter(c -> c.getSolde() >= 3000)
+                .forEach(c -> System.out.println(c.getNumero() + " - " + c.getTitulaire()));
+    }
 }

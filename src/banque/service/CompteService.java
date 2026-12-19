@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface CompteService {
     long compterComptesEligibles(List<CompteBancaire> comptes);
+    void afficherComptesEligibles(List<CompteBancaire> comptes);
 }
