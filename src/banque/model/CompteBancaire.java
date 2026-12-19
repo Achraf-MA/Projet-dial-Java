@@ -6,6 +6,7 @@ public abstract class CompteBancaire {
     protected double solde;
     protected boolean actif;
     protected Double plafondRetrait;
+    private static int nombreComptes = 0;
 
     public CompteBancaire(String numero, String titulaire) {
         this(numero, titulaire, 0);
@@ -20,6 +21,7 @@ public abstract class CompteBancaire {
         this.solde = soldeInitial;
         this.actif = true;
         this.plafondRetrait = null;
+        nombreComptes++;
     }
 
     public void afficherInfos() {
@@ -28,6 +30,10 @@ public abstract class CompteBancaire {
         System.out.println("Solde : " + solde);
         System.out.println("Actif : " + actif);
         System.out.println("Plafond de retrait : " + plafondRetrait);
+    }
+
+    public static int getNombreComptes() {
+        return nombreComptes;
     }
 
     public abstract double calculerFraisMensuels();
