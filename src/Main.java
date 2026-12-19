@@ -2,6 +2,9 @@ import banque.frais.CalculFraisOperation;
 import banque.frais.impl.FraisRetrait;
 import banque.frais.impl.FraisVirement;
 import banque.model.*;
+import banque.service.CompteService;
+import banque.service.CompteServiceClassique;
+import banque.service.CompteServiceStream;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,9 +20,10 @@ public class Main {
         comptes.add(new ComptePremium("PRE003", "Zineb", 2000));
         comptes.add(new CompteStandard("STD003", "Omar"));
 
-        for (CompteBancaire c : comptes) {
-            c.afficherInfos();
-            System.out.println("---");
-        }
+        CompteService classique = new CompteServiceClassique();
+        CompteService stream = new CompteServiceStream();
+
+        System.out.println("Classique : " + classique.compterComptesEligibles(comptes));
+        System.out.println("Stream : " + stream.compterComptesEligibles(comptes));
     }
 }
