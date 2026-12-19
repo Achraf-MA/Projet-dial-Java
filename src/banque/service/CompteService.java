@@ -8,4 +8,5 @@ public interface CompteService {
     long compterComptesEligibles(List<CompteBancaire> comptes);
     void afficherComptesEligibles(List<CompteBancaire> comptes);
     List<CompteBancaire> getComptesEligibles(List<CompteBancaire> comptes);
+    List<String> getTitulairesEligibles(List<CompteBancaire> comptes);
 }

@@ -27,4 +27,12 @@ public class CompteServiceStream implements CompteService {
                 .filter(c -> c.getSolde() >= 3000)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public List<String> getTitulairesEligibles(List<CompteBancaire> comptes) {
+        return comptes.stream()
+                .filter(c -> c.getSolde() >= 3000)
+                .map(c -> c.getTitulaire())
+                .collect(Collectors.toList());
+    }
 }

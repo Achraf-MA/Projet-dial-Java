@@ -37,4 +37,15 @@ public class CompteServiceClassique implements CompteService {
         }
         return resultat;
     }
+
+    @Override
+    public List<String> getTitulairesEligibles(List<CompteBancaire> comptes) {
+        List<String> resultat = new ArrayList<>();
+        for (CompteBancaire c : comptes) {
+            if (c.getSolde() >= 3000) {
+                resultat.add(c.getTitulaire());
+            }
+        }
+        return resultat;
+    }
 }
