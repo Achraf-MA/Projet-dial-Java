@@ -33,6 +33,7 @@ public class CompteServiceStream implements CompteService {
         return comptes.stream()
                 .filter(c -> c.getSolde() >= 3000)
                 .map(c -> c.getTitulaire())
+                .distinct()
                 .collect(Collectors.toList());
     }
 }

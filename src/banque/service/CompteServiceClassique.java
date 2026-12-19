@@ -43,7 +43,10 @@ public class CompteServiceClassique implements CompteService {
         List<String> resultat = new ArrayList<>();
         for (CompteBancaire c : comptes) {
             if (c.getSolde() >= 3000) {
-                resultat.add(c.getTitulaire());
+                String nom = c.getTitulaire();
+                if (!resultat.contains(nom)) {
+                    resultat.add(nom);
+                }
             }
         }
         return resultat;

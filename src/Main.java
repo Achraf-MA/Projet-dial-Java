@@ -19,10 +19,13 @@ public class Main {
         comptes.add(new ComptePremium("PRE002", "Hasnae", 8000));
         comptes.add(new ComptePremium("PRE003", "Zineb", 2000));
         comptes.add(new CompteStandard("STD003", "Omar"));
+        comptes.add(new ComptePremium("PRE004", "Sara", 6000));
 
         CompteService classique = new CompteServiceClassique();
         CompteService stream = new CompteServiceStream();
 
+        System.out.println("Source : " + comptes.size());
+        System.out.println("Eligibles : " + classique.compterComptesEligibles(comptes));
         System.out.println("Classique : " + classique.getTitulairesEligibles(comptes));
         System.out.println("Stream : " + stream.getTitulairesEligibles(comptes));
     }
