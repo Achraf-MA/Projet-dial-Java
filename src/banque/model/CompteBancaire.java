@@ -38,6 +38,18 @@ public abstract class CompteBancaire {
         nombreComptes++;
     }
 
+    public double getSolde() {
+        return solde;
+    }
+
+    public String getTitulaire() {
+        return titulaire;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
     public Devise getDevise() {
         return devise;
     }
