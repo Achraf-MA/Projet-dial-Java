@@ -14,5 +14,6 @@ public class Main {
         System.out.println(fraisVirement.calculer(1000));
         System.out.println(fraisRetrait.calculer(1000));
         System.out.println(fraisWeekend.calculer(1000));
+        fraisWeekend.afficherInformation();
     }
 }
