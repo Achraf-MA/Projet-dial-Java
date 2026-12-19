@@ -10,7 +10,7 @@ public class CompteServiceClassique implements CompteService {
     public long compterComptesEligibles(List<CompteBancaire> comptes) {
         long compteur = 0;
         for (CompteBancaire c : comptes) {
-            if (c.getSolde() > 0) {
+            if (c.getSolde() >= 3000) {
                 compteur++;
             }
         }
