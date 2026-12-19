@@ -5,7 +5,11 @@ public class ComptePremium extends CompteBancaire {
     private static int nombreComptesPremium = 0;
 
     public ComptePremium(String numero, String titulaire, double soldeInitial) {
-        super(numero, titulaire, soldeInitial);
+        this(numero, titulaire, soldeInitial, new Devise("MAD", "DH"));
+    }
+
+    public ComptePremium(String numero, String titulaire, double soldeInitial, Devise devise) {
+        super(numero, titulaire, soldeInitial, devise);
         nombreComptesPremium++;
     }
 
