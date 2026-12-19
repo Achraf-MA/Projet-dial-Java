@@ -10,8 +10,9 @@ public class Main {
     public static void main(String[] args) {
         CompteBancaire c1 = new CompteStandard("STD001", "Aya");
         CompteBancaire c2 = new ComptePremium("PRE001", "Sara", 5000);
-        CompteBancaire c3 = new CompteStandard("STD002", "Salima");
+        CompteBancaire c3 = new ComptePremium("PRE002", "Salima", 8000);
 
-        System.out.println(CompteBancaire.getNombreComptes());
+        System.out.println(CompteBancaire.getNombreComptes());          // 3
+        System.out.println(ComptePremium.getNombreComptesPremium());    // 2
     }
 }
